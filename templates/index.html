@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>🔐 Web Enkripsi Combine (Caesar + Vigenère)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Enkripsi Caesar & Vigenère Combine</h1>
+
+    <form method="POST">
+      <label for="metode">Pilih Metode:</label>
+      <select name="metode" id="metode">
+        <option value="caesar">Caesar Cipher</option>
+        <option value="vigenere">Vigenère Cipher</option>
+        <option value="combine">Kombinasi (Caesar + Vigenère)</option>
+      </select>
+
+      <label for="aksi">Pilih Aksi:</label>
+      <select name="aksi" id="aksi">
+        <option value="enkripsi">Enkripsi</option>
+        <option value="dekripsi">Dekripsi</option>
+      </select>
+
+      <label for="teks">Teks:</label>
+      <textarea name="teks" id="teks" rows="3" placeholder="Masukkan teks..."></textarea>
+
+      <label for="kunci1">Kunci Caesar (angka):</label>
+      <input type="text" name="kunci1" id="kunci1" placeholder="Contoh: 3">
+
+      <label for="kunci2">Kunci Vigenère (kata):</label>
+      <input type="text" name="kunci2" id="kunci2" placeholder="Contoh: KEY">
+
+      <button type="submit">Proses</button>
+    </form>
+
+    {% if hasil %}
+    <div class="hasil">
+      <h3>Hasil:</h3>
+      <p>{{ hasil }}</p>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
